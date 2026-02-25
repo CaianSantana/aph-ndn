@@ -3,6 +3,8 @@ Este guia aborda como rodar o Gateway HTTP-NDN utilizando Docker para simular m�
 
 ## Execução com Docker (Multi-Nó)
 
+### Execução do Back-End
+
 Ideal para simular a rede NDN e testar a comunicação entre containers.
 
 #### Build da Imagem
@@ -57,3 +59,26 @@ curl -X POST 'http://localhost:8080/node/1'
 ```
 
 Nota: Se estiver usando o Nó 2, altere a URL para http://localhost:8081/node/2.
+
+### Execução do Front-End
+Ideal para interagir com a rede NDN através de uma interface visual.
+
+#### Build da Imagem do Front-End
+
+Navegue até a pasta do front-end (aph-ndn) e gere a imagem:
+
+```Bash
+docker build -t aph-frontend .
+```
+
+#### Iniciar o Container do Front-End
+
+Execute o container conectando-o à mesma rede dos nós NDN. Note que o Vite costuma subir na porta 3000 ou 5173 dentro do container, então mapeamos para a 3000 no host:
+
+```Bash
+docker run -it --rm \
+  -p 3000:3000 \
+  --name frontend-app \
+  --network ndn-net \
+  aph-frontend
+```
